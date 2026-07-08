@@ -1,0 +1,38 @@
+.hero {
+  background: radial-gradient(circle at top, #2563eb, #0f172a);
+  color: white;
+  position: relative;
+  overflow: hidden;
+}
+
+/* brilho animado */
+.hero::before {
+  content: "";
+  position: absolute;
+  width: 600px;
+  height: 600px;
+  background: rgba(255,255,255,0.1);
+  filter: blur(100px);
+  top: -200px;
+  left: -200px;
+  animation: floatGlow 6s infinite alternate;
+}
+
+@keyframes floatGlow {
+  from { transform: translateY(0px); }
+  to { transform: translateY(50px); }
+}
+
+.hero-content {
+  position: relative;
+  animation: fadeUp 1s ease forwards;
+  opacity: 0;
+  transform: translateY(30px);
+}
+
+@keyframes fadeUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
